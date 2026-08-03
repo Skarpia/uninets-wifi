@@ -146,6 +146,14 @@ app.post("/api/contact", async (req, res) => {
       });
     }
 
+    app.get("/", (req, res) => {
+  res.json({
+    status: "success",
+    message: "UniNets WiFi Backend is running",
+    timestamp: new Date()
+  });
+});
+
     // Auto-reply to the visitor confirming we received their message.
     // Sent separately from the notification email above so that a failure
     // here (e.g. bad visitor email address) never blocks the notification
