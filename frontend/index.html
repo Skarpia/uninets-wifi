@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNINETS | WiFi & CCTV Installation Services</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">UNINETS</div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#plans">Plans</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <a href="#contact" class="btn btn-outline">Get Connected</a>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Fast • Reliable • Everywhere</span>
+        <h1>UNINETS WiFi and CCTV Installation</h1>
+        <p>
+          UNINETS delivers high‑speed, low‑latency internet and professional CCTV installation for homes, businesses,
+          and public spaces. Stay connected and secure with powerful coverage and 24/7 support.
+        </p>
+        <div class="hero-actions">
+          <a href="#plans" class="btn btn-primary">View Plans</a>
+          <a href="#contact" class="btn btn-secondary">Request a Quote</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <h3>99.9%</h3>
+            <p>Network uptime</p>
+          </div>
+          <div>
+            <h3>1 Gbps</h3>
+            <p>Up to speed</p>
+          </div>
+          <div>
+            <h3>24/7</h3>
+            <p>Customer support</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>Quick Availability Check</h2>
+        <form id="availability-form">
+          <label>
+            Location / Area
+            <input type="text" name="location" placeholder="e.g., Downtown, Block A" required />
+          </label>
+          <label>
+            Building Type
+            <select name="type" required>
+              <option value="">Select type</option>
+              <option value="home">Home / Residential</option>
+              <option value="business">Business</option>
+              <option value="public">Public Space</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Check Now</button>
+          <p class="form-hint" id="availability-result"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="plans" class="section section-light">
+      <div class="section-header">
+        <h2>Flexible Internet Plans</h2>
+        <p>Choose the perfect plan for your home, business, or public hotspot.</p>
+      </div>
+      <div class="plans" id="plans-container">
+        <!-- Plans will be loaded from backend -->
+      </div>
+    </section>
+
+    <section id="coverage" class="section section-dark">
+      <div class="section-header">
+        <h2>Coverage & Solutions</h2>
+        <p>Uninets covers key urban areas with customized solutions for every need.</p>
+      </div>
+      <div class="coverage-grid">
+        <article class="coverage-card">
+          <h3>Home Wi‑Fi</h3>
+          <p>Seamless coverage for streaming, gaming, and remote work in every room.</p>
+        </article>
+        <article class="coverage-card">
+          <h3>Business Connectivity</h3>
+          <p>Dedicated bandwidth, SLAs, and secure connections for growing companies.</p>
+        </article>
+        <article class="coverage-card">
+          <h3>Public Hotspots</h3>
+          <p>Managed Wi‑Fi hotspots for malls, campuses, hotels, and public venues.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-light">
+      <div class="section-split">
+        <div>
+          <h2>Talk to Uninets</h2>
+          <p>
+            Need a custom quote, enterprise solution, or just have questions? Send us
+            a message and our team will get back to you.
+          </p>
+          <ul class="contact-info">
+            <li><strong>Email:</strong> salvecarpe2017@gmail.com</li>
+            <li><strong>Phone:</strong> 0714014209</li>
+            <li><strong>Hours:</strong> 24/7 - Open throughout the week and weekends</li>
+          </ul>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <label>
+            Full Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email Address
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Service Type
+            <select name="service" required>
+              <option value="">Select service</option>
+              <option value="home">Home Internet</option>
+              <option value="business">Business Internet</option>
+              <option value="cctv">CCTV Installation</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Send Message</button>
+          <p class="form-hint" id="contact-result"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand">UNINETS</span>
+        <p>Connecting people, businesses, and communities with reliable Wi‑Fi and professional CCTV installation.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Company</h4>
+          <a href="#home">About</a>
+          <a href="#coverage">Solutions</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#contact">Contact</a>
+          <a href="#plans">Plans</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> UNINETS WiFi and CCTV Installation. All rights reserved.</span>
+      <span class="accent-stripe"></span>
+    </div>
+  </footer>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Complete Your Subscription</h3>
+        <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="selected-plan-info">
+          <h4>Selected Plan</h4>
+          <p id="selected-plan-name">-</p>
+          <p id="selected-plan-price">-</p>
+        </div>
+        
+        <div class="payment-info">
+          <h4>Pay via M-Pesa PayBill</h4>
+          <p><strong>PayBill Number:</strong> 5524944</p>
+          <p><strong>Account Number:</strong> Use your phone number</p>
+          <p><strong>Business Name:</strong> BARAKA UNINETS SOLUTION</p>
+          <p><strong>Instructions:</strong> Go to M-Pesa &rarr; Lipa na M-Pesa &rarr; Pay Bill, enter the PayBill number and your phone number as the account number, pay the amount for your selected plan, then fill in your details and the M-Pesa confirmation code below to activate your account.</p>
+        </div>
+        
+        <form id="payment-form">
+          <input type="hidden" name="planId" id="selected-plan-id" />
+          <label>
+            Full Name
+            <input type="text" name="fullName" required />
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" name="phoneNumber" placeholder="07XXXXXXXX" required />
+          </label>
+          <label>
+            Amount Paid (KSH)
+            <input type="number" name="amount" required />
+          </label>
+          <label>
+            M-Pesa Transaction Code
+            <input type="text" name="transactionCode" placeholder="e.g. QGH7XXXXR1" maxlength="15" required style="text-transform:uppercase" />
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Confirm Payment &amp; Activate</button>
+          <p class="form-hint" id="payment-result"></p>
+        </form>
+        
+        <div class="login-prompt">
+          <p>Already have an account? <a href="login.html">Login here</a> for faster checkout.</p>
+          <p>New user? <a href="register.html">Register here</a> to get started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

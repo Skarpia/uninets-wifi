@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - UNINETS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">UNINETS</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <!-- Welcome Section -->
+    <section class="dashboard-header">
+      <div class="welcome-info">
+        <h1>Welcome, <span id="user-name">Client</span></h1>
+        <p>Manage your UNINETS services and account</p>
+      </div>
+      <div class="quick-actions">
+        <button class="btn btn-primary" onclick="showPaymentModal()">Pay Bill</button>
+        <button class="btn btn-secondary" onclick="showTicketModal()">Report Issue</button>
+      </div>
+    </section>
+
+    <!-- Subscription Status -->
+    <section class="dashboard-section">
+      <h2>Active Subscription</h2>
+      <div id="subscription-info" class="subscription-card">
+        <div class="loading">Loading subscription information...</div>
+      </div>
+    </section>
+
+    <!-- Usage Statistics -->
+    <section class="dashboard-section">
+      <h2>Internet Usage</h2>
+      <div id="usage-stats" class="usage-container">
+        <div class="loading">Loading usage statistics...</div>
+      </div>
+    </section>
+
+    <!-- Support Tickets -->
+    <section class="dashboard-section">
+      <h2>Support Tickets</h2>
+      <div id="tickets-list" class="tickets-container">
+        <div class="loading">Loading support tickets...</div>
+      </div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="dashboard-section">
+      <h2>Notifications</h2>
+      <div id="notifications-list" class="notifications-container">
+        <div class="loading">Loading notifications...</div>
+      </div>
+    </section>
+
+    <!-- Maintenance Alerts -->
+    <section class="dashboard-section">
+      <h2>Service Updates</h2>
+      <div id="maintenance-alerts" class="maintenance-container">
+        <div class="loading">Loading service updates...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Make Payment</h3>
+        <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-info">
+          <h4>Pay via M-Pesa PayBill</h4>
+          <p><strong>PayBill Number:</strong> 5524944</p>
+          <p><strong>Account Number:</strong> Use your registered phone number</p>
+          <p><strong>Business Name:</strong> BARAKA UNINETS SOLUTION</p>
+          <p><strong>Instructions:</strong> Go to M-Pesa &rarr; Lipa na M-Pesa &rarr; Pay Bill, enter the PayBill number and your phone number as the account number, pay the amount, then enter the M-Pesa confirmation code you received by SMS below to activate your internet.</p>
+        </div>
+        <form id="payment-form">
+          <label>
+            Amount Paid (KSH)
+            <input type="number" name="amount" required />
+          </label>
+          <label>
+            M-Pesa Transaction Code
+            <input type="text" name="transactionCode" placeholder="e.g. QGH7XXXXR1" maxlength="15" required style="text-transform:uppercase" />
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Confirm Payment</button>
+          <p class="form-hint" id="payment-result"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div id="ticket-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Report Technical Issue</h3>
+        <button class="modal-close" onclick="closeTicketModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="ticket-form">
+          <label>
+            Subject
+            <input type="text" name="subject" placeholder="Brief description of the issue" required />
+          </label>
+          <label>
+            Priority
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>
+            Description
+            <textarea name="description" rows="4" placeholder="Detailed description of your issue" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary full-width">Submit Ticket</button>
+          <p class="form-hint" id="ticket-result"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="api-config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

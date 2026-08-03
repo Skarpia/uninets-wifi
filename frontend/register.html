@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - UNINETS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">UNINETS</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="register.html" class="active">Register</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Create Account</h1>
+        <p>Join UNINETS for reliable internet services</p>
+      </div>
+      
+      <form id="register-form" class="auth-form">
+        <label>
+          Full Name
+          <input type="text" name="fullName" required placeholder="John Doe" />
+        </label>
+        
+        <label>
+          Email Address
+          <input type="email" name="email" required placeholder="your@email.com" />
+        </label>
+        
+        <label>
+          Phone Number
+          <input type="tel" name="phone" placeholder="07XXXXXXXX" />
+        </label>
+        
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="Create a strong password" />
+        </label>
+        
+        <label>
+          Confirm Password
+          <input type="password" name="confirmPassword" required placeholder="Confirm your password" />
+        </label>
+        
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+        <p class="form-hint" id="register-result"></p>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+        <p><a href="index.html">← Back to Home</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="api-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

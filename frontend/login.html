@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - UNINETS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">UNINETS</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html" class="active">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Welcome Back</h1>
+        <p>Login to your UNINETS account</p>
+      </div>
+      
+      <form id="login-form" class="auth-form" method="post" action="javascript:void(0)">
+        <label>
+          Email Address
+          <input type="email" name="email" required placeholder="your@email.com" />
+        </label>
+        
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="Enter your password" />
+        </label>
+        
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+        <p class="form-hint" id="login-result"></p>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="register.html">Register here</a></p>
+        <p><a href="index.html">← Back to Home</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="api-config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
