@@ -45,6 +45,16 @@ app.use(cors({ origin: "*" }));
 app.use(express.json());
 app.use(morgan("dev"));
 
+// Root route - lets you (and Render's health check) confirm the API is up
+// by hitting the base URL directly.
+app.get("/", (req, res) => {
+  res.json({
+    status: "success",
+    message: "UniNets WiFi Backend is running",
+    timestamp: new Date()
+  });
+});
+
 // Middleware to verify JWT token
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers['authorization'];
@@ -145,14 +155,6 @@ app.post("/api/contact", async (req, res) => {
         message: "Your message was received but we couldn't send the email notification. Please try calling us instead."
       });
     }
-
-    app.get("/", (req, res) => {
-  res.json({
-    status: "success",
-    message: "UniNets WiFi Backend is running",
-    timestamp: new Date()
-  });
-});
 
     // Auto-reply to the visitor confirming we received their message.
     // Sent separately from the notification email above so that a failure
