@@ -9,7 +9,7 @@
 //   (e.g. "https://api.uninets.com" or "https://uninets-backend.onrender.com").
 //   Do NOT include a trailing slash.
 
-const PRODUCTION_API_URL = "https://your-backend-domain-here.com"; // <-- update this when you deploy
+const PRODUCTION_API_URL = "https://uninets-wifi.onrender.com"; // <-- update this when you deploy
 
 const API_BASE_URL = (() => {
   const { hostname, protocol } = window.location;
