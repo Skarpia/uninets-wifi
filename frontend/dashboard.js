@@ -433,6 +433,26 @@ class AuthManager {
   constructor() {
     this.token = localStorage.getItem('uninets_token');
     this.user = JSON.parse(localStorage.getItem('uninets_user') || '{}');
+    this.setupLogout();
+  }
+
+  setupLogout() {
+    // dashboard.html uses id="logout-btn" for its logout link.
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.logout();
+      });
+    }
+  }
+
+  logout() {
+    localStorage.removeItem('uninets_token');
+    localStorage.removeItem('uninets_user');
+    this.token = null;
+    this.user = {};
+    window.location.href = 'index.html';
   }
 
   getAuthHeaders() {
